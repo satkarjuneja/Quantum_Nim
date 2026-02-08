@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Quantum Nim</title>
+  <style>
+    body {
+      text-align: center;
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #ff9a00, #ff4e00, #2c5364);
+      color: #f0f0f0;
+      transition: background 1s;
+    }
+
+    h1 {
+      margin-top: 20px;
+      text-shadow: 0 0 10px #ff9a00;
+      font-size: 50px;
+    }
+
+    .pile-container {
+      display: flex;
+      justify-content: center;
+      margin: 50px;
+      gap: 50px;
+    }
+
+    .pile {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-radius: 20px;
+      min-width: 500px;
+      height: auto;
+    }
+
+    .pile h3 {
+      margin-bottom: 10px;
+    }
+
+    .ket {
+      color: #00ffdd;
+      font-weight: bold;
+      font-family: monospace;
+      font-size: 50px;
+    }
+
+    #controls {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      background: rgba(255, 255, 255, 0.8);
+      color: #333;
+      width: auto;
+      height: auto;
+      font-size: 30px;
+      border-radius: 20px;
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 1);
+    }
+
+    #message {
+      font-size: 40px;
+      margin-top: 20px;
+      text-shadow: 0 0 5px #ff9a00;
+      font-weight: bold;
+    }
+
+    h3 {
+      font-size: 40px;
+    }
+
+    #collapse-button-container {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Quantum Nim</h1>
+
+  <div class="pile-container" id="piles"></div>
+<div id="controls">
+  <!-- Classical moves -->
+  <button onclick="removeStone(0)">Remove Pile 1</button>
+  <button onclick="removeStone(1)">Remove Pile 2</button>
+  <button onclick="removeStone(2)">Remove Pile 3</button>
+
+  <!-- Hadamard gates -->
+  <button onclick="hadamard(0)">H(1)</button>
+  <button onclick="hadamard(1)">H(2)</button>
+  <button onclick="hadamard(2)">H(3)</button>
+
+  <!-- CNOT gates -->
+  <button onclick="cnot(0,1)">CNOT(1→2)</button>
+  <button onclick="cnot(2,0)">CNOT(3→1)</button>
+  <button onclick="cnot(1,2)">CNOT(2→3)</button>
+  <button onclick="cnot(1,0)">CNOT(2→1)</button>
+  <button onclick="cnot(0,2)">CNOT(1→3)</button>
+  <button onclick="cnot(2,1)">CNOT(3→2)</button>
+</div>
+
+  <div id="collapse-button-container">
+    <button onclick="measure()">Measure</button>
+  </div>
+  <div id="message">
+    Player 1's Turn
+  </div>
+  <script src="logic.js"></script>
+</body>
+
+</html>
